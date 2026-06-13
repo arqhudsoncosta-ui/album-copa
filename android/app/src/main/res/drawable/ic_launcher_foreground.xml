@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Troféu -->
+    <path
+        android:fillColor="#FFD600"
+        android:pathData="
+          M38,22 L70,22 L70,22
+          C70,22 72,38 64,46 C72,46 76,48 76,52 L32,52
+          C32,48 36,46 44,46 C36,38 38,22 38,22 Z" />
+    <!-- Base do troféu -->
+    <path
+        android:fillColor="#FFD600"
+        android:pathData="M42,52 L66,52 L70,64 L38,64 Z" />
+    <rect
+        android:fillColor="#FFD600"
+        android:x="34" android:y="64"
+        android:width="40" android:height="6"
+        android:rx="3" />
+    <!-- Alças -->
+    <path
+        android:fillColor="#FFD600"
+        android:strokeColor="#FFD600"
+        android:strokeWidth="4"
+        android:fillAlpha="0"
+        android:pathData="M38,28 C30,28 26,36 26,42 C26,46 30,46 34,44" />
+    <path
+        android:fillColor="#FFD600"
+        android:strokeColor="#FFD600"
+        android:strokeWidth="4"
+        android:fillAlpha="0"
+        android:pathData="M70,28 C78,28 82,36 82,42 C82,46 78,46 74,44" />
+    <!-- Estrelas -->
+    <path android:fillColor="#FFFFFF" android:pathData="M54,30 L55.5,34 L60,34 L56.5,36.5 L58,40.5 L54,38 L50,40.5 L51.5,36.5 L48,34 L52.5,34 Z" />
+</vector>

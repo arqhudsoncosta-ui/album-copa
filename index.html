@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a1628">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <title>Álbum Copa 2026</title>
+  <style>
+    :root {
+      --bg:       #0a1628;
+      --s1:       #111f35;
+      --s2:       #172540;
+      --s3:       #1e2f4a;
+      --accent:   #00e676;
+      --adk:      #0a3320;
+      --gold:     #ffd600;
+      --gdk:      #3d2e00;
+      --blue:     #448aff;
+      --purple:   #ce93d8;
+      --red:      #ff5252;
+      --text:     #ffffff;
+      --muted:    #6b84a0;
+      --border:   rgba(255,255,255,0.07);
+      --miss:     #111e2e;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html,body{height:100%;overflow:hidden}
+    body{
+      background:var(--bg);color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+      max-width:480px;margin:0 auto;
+      display:flex;flex-direction:column;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* ── HEADER ── */
+    .hdr{
+      background:linear-gradient(150deg,#1a237e 0%,#0d47a1 50%,#006064 100%);
+      padding:12px 14px 10px;
+      flex-shrink:0;
+      box-shadow:0 4px 24px rgba(0,0,0,0.6);
+      position:relative;z-index:50;
+    }
+    .hdr-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+    .app-title{font-size:16px;font-weight:800;letter-spacing:.3px}
+    .app-title em{color:var(--gold);font-style:normal}
+    .hdr-stats{display:flex;gap:12px}
+    .hs{text-align:center;line-height:1.1}
+    .hs-v{font-size:17px;font-weight:800;color:var(--gold)}
+    .hs-l{font-size:8px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px}
+    .pbar{height:3px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}
+    .pfill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s}
+
+    /* ── BOTTOM NAV ── */
+    .bnav{
+      flex-shrink:0;
+      display:flex;
+      background:var(--s1);
+      border-top:1px solid var(--border);
+      z-index:50;
+    }
+    .bnav-btn{
+      flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:3px;padding:8px 4px;border:none;background:none;
+      color:var(--muted);font-size:9px;font-weight:700;text-transform:uppercase;
+      letter-spacing:.5px;cursor:pointer;transition:color .15s;
+    }
+    .bnav-btn.on{color:var(--gold)}
+    .bnav-ico{font-size:20px;line-height:1}
+
+    /* ── PAGES ── */
+    .page{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;display:none}
+    .page.on{display:block}
+
+    /* ── GROUP TABS ── */
+    .gtabs{
+      background:var(--s1);border-bottom:1px solid var(--border);
+      overflow-x:auto;scrollbar-width:none;
+      position:sticky;top:0;z-index:40;
+    }
+    .gtabs::-webkit-scrollbar{display:none}
+    .gtabs-row{display:flex;padding:0 6px}
+    .gtab{
+      flex-shrink:0;padding:10px 12px;font-size:11.5px;font-weight:700;
+      color:var(--muted);background:none;border:none;
+      border-bottom:2.5px solid transparent;cursor:pointer;white-space:nowrap;
+      transition:color .15s,border-color .15s;
+    }
+    .gtab.on{color:var(--gold);border-bottom-color:var(--gold)}
+
+    /* ── LEGEND ── */
+    .legend{
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+      padding:6px 10px 4px;
+    }
+    .leg{display:flex;align-items:center;gap:4px;font-size:9.5px;color:var(--muted)}
+    .leg-dot{width:9px;height:9px;border-radius:3px;border:1.5px solid}
+    .ld0{background:var(--miss);border-color:rgba(255,255,255,.08)}
+    .ld1{background:var(--adk);border-color:var(--accent)}
+    .ld2{background:var(--gdk);border-color:var(--gold)}
+    .leg-tip{margin-left:auto;font-size:9px;color:var(--muted);opacity:.7}
+
+    /* ── TEAM CARDS ── */
+    .cards{padding:8px 8px 20px}
+    .tc{background:var(--s1);border-radius:14px;margin-bottom:10px;overflow:hidden;border:1px solid var(--border)}
+    .tc-head{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:10px 12px;background:var(--s2);border-bottom:1px solid var(--border);
+    }
+    .tc-left{display:flex;align-items:center;gap:8px}
+    .tc-flag{font-size:24px;line-height:1}
+    .tc-name{font-size:13.5px;font-weight:700}
+    .tc-code{font-size:9.5px;color:var(--muted);letter-spacing:.8px;margin-top:1px}
+    .tc-right{text-align:right;flex-shrink:0}
+    .tc-cnt{font-size:12px;font-weight:800;color:var(--accent)}
+    .tc-dup{font-size:10px;color:var(--gold);min-height:13px}
+    /* mini progress */
+    .tc-mini{height:2px;background:rgba(255,255,255,.07)}
+    .tc-mini-fill{height:100%;background:var(--accent);transition:width .3s}
+
+    /* ── STICKER GRID ── */
+    .sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:8px}
+    .stk{
+      aspect-ratio:1;border-radius:9px;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;cursor:pointer;
+      background:var(--miss);border:1.5px solid rgba(255,255,255,.05);
+      transition:transform .12s,background .18s,border-color .18s;
+      user-select:none;-webkit-user-select:none;position:relative;overflow:hidden;
+    }
+    .stk:active{transform:scale(.82)}
+    .stk.sp{border-style:dashed;border-color:rgba(255,214,0,.2)}
+    .stk.c1{background:var(--adk);border-style:solid;border-color:var(--accent)}
+    .stk.c1.sp{background:#112800;border-color:#76ff03}
+    .stk.cd{background:var(--gdk);border-style:solid;border-color:var(--gold)}
+    .stk-id{font-size:8px;font-weight:700;color:var(--muted);letter-spacing:.3px;pointer-events:none}
+    .stk.c1 .stk-id,.stk.cd .stk-id{color:rgba(255,255,255,.5)}
+    .stk-ico{font-size:13px;line-height:1;display:none;pointer-events:none}
+    .stk.c1 .stk-ico{display:block}
+    .stk.cd .stk-ico{display:block}
+    .stk.c1 .stk-ico::after{content:'✓';color:var(--accent)}
+    .stk.cd .stk-ico::after{content:'✓';color:var(--gold)}
+    .stk-badge{
+      position:absolute;top:2px;right:3px;font-size:9px;font-weight:900;
+      color:var(--gold);display:none;pointer-events:none;
+    }
+    .stk.cd .stk-badge{display:block}
+    .stk.sp::after{
+      content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);
+      width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.4;
+    }
+    .stk.c1.sp::after,.stk.cd.sp::after{opacity:1}
+
+    /* ── STATS PAGE ── */
+    .stats-pg{padding:12px 12px 24px}
+
+    /* Big ring */
+    .ring-wrap{display:flex;flex-direction:column;align-items:center;padding:8px 0 16px}
+    .ring-svg{width:150px;height:150px}
+    .ring-bg{fill:none;stroke:var(--s3);stroke-width:14}
+    .ring-fill{fill:none;stroke:var(--gold);stroke-width:14;stroke-linecap:round;
+      stroke-dasharray:408;stroke-dashoffset:408;transition:stroke-dashoffset .8s ease}
+    .ring-txt{text-anchor:middle;dominant-baseline:middle}
+    .ring-pct{font-size:28px;font-weight:900;fill:var(--gold)}
+    .ring-sub{font-size:10px;fill:var(--muted);font-weight:600}
+    .ring-label{font-size:14px;font-weight:700;color:var(--muted);margin-top:6px}
+
+    /* Stat cards row */
+    .srow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+    .scard{background:var(--s1);border-radius:12px;padding:12px 10px;text-align:center;border:1px solid var(--border)}
+    .scard-v{font-size:22px;font-weight:900;margin-bottom:2px}
+    .scard-l{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+
+    /* Section headers */
+    .sh{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;
+      letter-spacing:1px;margin-bottom:8px;margin-top:4px;
+      display:flex;align-items:center;gap:6px}
+    .sh::after{content:'';flex:1;height:1px;background:var(--border)}
+
+    /* Group progress list */
+    .gp-list{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+    .gp-item{background:var(--s1);border-radius:10px;padding:10px 12px;border:1px solid var(--border)}
+    .gp-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+    .gp-name{font-size:12px;font-weight:700}
+    .gp-nums{font-size:11px;color:var(--muted)}
+    .gp-nums b{color:var(--accent)}
+    .gp-bar{height:5px;background:var(--miss);border-radius:3px;overflow:hidden}
+    .gp-bar-fill{height:100%;border-radius:3px;background:var(--accent);transition:width .5s}
+
+    /* Repetidas ranking */
+    .rep-list{display:flex;flex-direction:column;gap:5px;margin-bottom:16px}
+    .rep-item{
+      background:var(--s1);border-radius:10px;padding:9px 12px;
+      display:flex;align-items:center;justify-content:space-between;
+      border:1px solid var(--border);
+    }
+    .rep-left{display:flex;align-items:center;gap:8px}
+    .rep-rank{font-size:11px;font-weight:900;color:var(--muted);width:16px;text-align:center}
+    .rep-id{font-size:13px;font-weight:700;color:var(--gold)}
+    .rep-name{font-size:10px;color:var(--muted);margin-top:1px}
+    .rep-count{background:var(--gdk);border:1px solid var(--gold);border-radius:20px;
+      padding:3px 10px;font-size:12px;font-weight:900;color:var(--gold)}
+
+    /* Near complete teams */
+    .nc-list{display:flex;flex-direction:column;gap:5px;margin-bottom:16px}
+    .nc-item{
+      background:var(--s1);border-radius:10px;padding:10px 12px;
+      display:flex;align-items:center;justify-content:space-between;
+      border:1px solid var(--border);
+    }
+    .nc-left{display:flex;align-items:center;gap:8px}
+    .nc-flag{font-size:22px}
+    .nc-name{font-size:12.5px;font-weight:700}
+    .nc-code{font-size:9.5px;color:var(--muted);letter-spacing:.5px}
+    .nc-right{text-align:right}
+    .nc-falta{font-size:11px;font-weight:700;color:var(--red)}
+    .nc-bar-wrap{width:70px}
+    .nc-bar{height:4px;background:var(--miss);border-radius:2px;overflow:hidden;margin-top:4px}
+    .nc-bar-fill{height:100%;border-radius:2px;background:var(--accent)}
+
+    /* Empty state */
+    .empty{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px}
+    .empty-ico{font-size:40px;margin-bottom:8px}
+
+    /* ── TOAST ── */
+    .toast{
+      position:fixed;bottom:66px;left:50%;transform:translateX(-50%) translateY(10px);
+      background:rgba(8,16,30,.92);border:1px solid var(--border);
+      color:#fff;padding:8px 18px;border-radius:24px;font-size:12.5px;font-weight:700;
+      opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+      white-space:nowrap;z-index:999;backdrop-filter:blur(12px);
+    }
+    .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    /* scrollbar hidden globally */
+    *::-webkit-scrollbar{display:none}
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-row">
+    <div class="app-title">🏆 Álbum <em>Copa 2026</em></div>
+    <div class="hdr-stats">
+      <div class="hs"><div class="hs-v" id="ht">0</div><div class="hs-l">Tenho</div></div>
+      <div class="hs"><div class="hs-v" id="hr">0</div><div class="hs-l">Repetidas</div></div>
+      <div class="hs"><div class="hs-v" id="hm">980</div><div class="hs-l">Faltam</div></div>
+    </div>
+  </div>
+  <div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+</div>
+
+<!-- PAGE: ÁLBUM -->
+<div class="page on" id="pg-album">
+  <div class="gtabs"><div class="gtabs-row" id="gtabs"></div></div>
+  <div class="legend">
+    <div class="leg"><div class="leg-dot ld0"></div>Não tenho</div>
+    <div class="leg"><div class="leg-dot ld1"></div>Tenho</div>
+    <div class="leg"><div class="leg-dot ld2"></div>Repetida</div>
+    <div class="leg-tip">• metalizada &nbsp;|&nbsp; segure = zerar</div>
+  </div>
+  <div class="cards" id="cards"></div>
+</div>
+
+<!-- PAGE: ESTATÍSTICAS -->
+<div class="page" id="pg-stats">
+  <div class="stats-pg" id="stats-content"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bnav">
+  <button class="bnav-btn on" id="nav-album" onclick="showPage('album')">
+    <span class="bnav-ico">📖</span>Álbum
+  </button>
+  <button class="bnav-btn" id="nav-stats" onclick="showPage('stats')">
+    <span class="bnav-ico">📊</span>Estatísticas
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+
+function mkStk(code) {
+  return [
+    {id:`${code}-1`,  lb:'Escudo',  sp:true},
+    {id:`${code}-2`,  lb:'Técnico', sp:false},
+    {id:`${code}-3`,  lb:'Time',    sp:false},
+    ...[...Array(17)].map((_,i)=>({id:`${code}-${i+4}`, lb:`J${i+1}`, sp:false}))
+  ];
+}
+
+const GROUPS = [
+  { id:'SPEC', name:'⭐ Especiais', teams:[{
+    id:'FWC', name:'Especiais Copa', flag:'🏆', code:'FWC',
+    stickers:[
+      ...[`Copa`,`Bola`,`EUA`,`México`,`Canadá`,`Estádio 1`,`Estádio 2`,`Estádio 3`]
+        .map((l,i)=>({id:`FWC-${i+1}`,lb:l,sp:true})),
+      {id:'SOB-1',lb:'SOMOS26',sp:true},
+      ...[...Array(11)].map((_,i)=>({id:`MUS-${i+1}`,lb:`Museu ${i+1}`,sp:true}))
+    ]
+  }]},
+  { id:'A', name:'Grupo A', teams:[
+    {id:'MEX',name:'México',          flag:'🇲🇽',code:'MEX',stickers:mkStk('MEX')},
+    {id:'RSA',name:'África do Sul',   flag:'🇿🇦',code:'RSA',stickers:mkStk('RSA')},
+    {id:'KOR',name:'Coreia do Sul',   flag:'🇰🇷',code:'KOR',stickers:mkStk('KOR')},
+    {id:'CZE',name:'Rep. Tcheca',     flag:'🇨🇿',code:'CZE',stickers:mkStk('CZE')},
+  ]},
+  { id:'B', name:'Grupo B', teams:[
+    {id:'CAN',name:'Canadá',          flag:'🇨🇦',code:'CAN',stickers:mkStk('CAN')},
+    {id:'BIH',name:'Bósnia',          flag:'🇧🇦',code:'BIH',stickers:mkStk('BIH')},
+    {id:'QAT',name:'Catar',           flag:'🇶🇦',code:'QAT',stickers:mkStk('QAT')},
+    {id:'SUI',name:'Suíça',           flag:'🇨🇭',code:'SUI',stickers:mkStk('SUI')},
+  ]},
+  { id:'C', name:'Grupo C', teams:[
+    {id:'BRA',name:'Brasil',          flag:'🇧🇷',code:'BRA',stickers:mkStk('BRA')},
+    {id:'MAR',name:'Marrocos',        flag:'🇲🇦',code:'MAR',stickers:mkStk('MAR')},
+    {id:'HAI',name:'Haiti',           flag:'🇭🇹',code:'HAI',stickers:mkStk('HAI')},
+    {id:'SCO',name:'Escócia',         flag:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',code:'SCO',stickers:mkStk('SCO')},
+  ]},
+  { id:'D', name:'Grupo D', teams:[
+    {id:'USA',name:'Estados Unidos',  flag:'🇺🇸',code:'USA',stickers:mkStk('USA')},
+    {id:'PAR',name:'Paraguai',        flag:'🇵🇾',code:'PAR',stickers:mkStk('PAR')},
+    {id:'AUS',name:'Austrália',       flag:'🇦🇺',code:'AUS',stickers:mkStk('AUS')},
+    {id:'TUR',name:'Turquia',         flag:'🇹🇷',code:'TUR',stickers:mkStk('TUR')},
+  ]},
+  { id:'E', name:'Grupo E', teams:[
+    {id:'GER',name:'Alemanha',        flag:'🇩🇪',code:'GER',stickers:mkStk('GER')},
+    {id:'CUW',name:'Curaçao',         flag:'🇨🇼',code:'CUW',stickers:mkStk('CUW')},
+    {id:'CIV',name:'Costa do Marfim', flag:'🇨🇮',code:'CIV',stickers:mkStk('CIV')},
+    {id:'ECU',name:'Equador',         flag:'🇪🇨',code:'ECU',stickers:mkStk('ECU')},
+  ]},
+  { id:'F', name:'Grupo F', teams:[
+    {id:'NED',name:'Holanda',         flag:'🇳🇱',code:'NED',stickers:mkStk('NED')},
+    {id:'JPN',name:'Japão',           flag:'🇯🇵',code:'JPN',stickers:mkStk('JPN')},
+    {id:'SWE',name:'Suécia',          flag:'🇸🇪',code:'SWE',stickers:mkStk('SWE')},
+    {id:'TUN',name:'Tunísia',         flag:'🇹🇳',code:'TUN',stickers:mkStk('TUN')},
+  ]},
+  { id:'G', name:'Grupo G', teams:[
+    {id:'BEL',name:'Bélgica',         flag:'🇧🇪',code:'BEL',stickers:mkStk('BEL')},
+    {id:'EGY',name:'Egito',           flag:'🇪🇬',code:'EGY',stickers:mkStk('EGY')},
+    {id:'IRN',name:'Irã',             flag:'🇮🇷',code:'IRN',stickers:mkStk('IRN')},
+    {id:'NZL',name:'Nova Zelândia',   flag:'🇳🇿',code:'NZL',stickers:mkStk('NZL')},
+  ]},
+  { id:'H', name:'Grupo H', teams:[
+    {id:'ESP',name:'Espanha',         flag:'🇪🇸',code:'ESP',stickers:mkStk('ESP')},
+    {id:'CPV',name:'Cabo Verde',      flag:'🇨🇻',code:'CPV',stickers:mkStk('CPV')},
+    {id:'KSA',name:'Arábia Saudita',  flag:'🇸🇦',code:'KSA',stickers:mkStk('KSA')},
+    {id:'URU',name:'Uruguai',         flag:'🇺🇾',code:'URU',stickers:mkStk('URU')},
+  ]},
+  { id:'I', name:'Grupo I', teams:[
+    {id:'FRA',name:'França',          flag:'🇫🇷',code:'FRA',stickers:mkStk('FRA')},
+    {id:'SEN',name:'Senegal',         flag:'🇸🇳',code:'SEN',stickers:mkStk('SEN')},
+    {id:'IRQ',name:'Iraque',          flag:'🇮🇶',code:'IRQ',stickers:mkStk('IRQ')},
+    {id:'NOR',name:'Noruega',         flag:'🇳🇴',code:'NOR',stickers:mkStk('NOR')},
+  ]},
+  { id:'J', name:'Grupo J', teams:[
+    {id:'ARG',name:'Argentina',       flag:'🇦🇷',code:'ARG',stickers:mkStk('ARG')},
+    {id:'ALG',name:'Argélia',         flag:'🇩🇿',code:'ALG',stickers:mkStk('ALG')},
+    {id:'AUT',name:'Áustria',         flag:'🇦🇹',code:'AUT',stickers:mkStk('AUT')},
+    {id:'JOR',name:'Jordânia',        flag:'🇯🇴',code:'JOR',stickers:mkStk('JOR')},
+  ]},
+  { id:'K', name:'Grupo K', teams:[
+    {id:'POR',name:'Portugal',        flag:'🇵🇹',code:'POR',stickers:mkStk('POR')},
+    {id:'COD',name:'Rep. Dem. Congo', flag:'🇨🇩',code:'COD',stickers:mkStk('COD')},
+    {id:'UZB',name:'Uzbequistão',     flag:'🇺🇿',code:'UZB',stickers:mkStk('UZB')},
+    {id:'COL',name:'Colômbia',        flag:'🇨🇴',code:'COL',stickers:mkStk('COL')},
+  ]},
+  { id:'L', name:'Grupo L', teams:[
+    {id:'ENG',name:'Inglaterra',      flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',code:'ENG',stickers:mkStk('ENG')},
+    {id:'CRO',name:'Croácia',         flag:'🇭🇷',code:'CRO',stickers:mkStk('CRO')},
+    {id:'GHA',name:'Gana',            flag:'🇬🇭',code:'GHA',stickers:mkStk('GHA')},
+    {id:'PAN',name:'Panamá',          flag:'🇵🇦',code:'PAN',stickers:mkStk('PAN')},
+  ]},
+];
+
+// flat list of all teams (for stats)
+const ALL_TEAMS = GROUPS.flatMap(g => g.teams);
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+
+const KEY = 'copa2026v2';
+let C = {};  // { stickerId: count }
+try { C = JSON.parse(localStorage.getItem(KEY)||'{}'); } catch(e){}
+
+function save() { try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){} }
+function get(id) { return C[id]||0; }
+function set(id,n) { if(n<=0) delete C[id]; else C[id]=n; save(); }
+
+// ─── GLOBAL STATS ─────────────────────────────────────────────────────────────
+
+const TOTAL = 980;
+
+function globalStats() {
+  let have=0, dup=0;
+  GROUPS.forEach(g=>g.teams.forEach(t=>t.stickers.forEach(s=>{
+    const c=get(s.id); if(c>=1){have++;} if(c>=2){dup+=(c-1);}
+  })));
+  return {have, dup, miss:TOTAL-have};
+}
+
+function updateHeader() {
+  const {have,dup,miss}=globalStats();
+  document.getElementById('ht').textContent=have;
+  document.getElementById('hr').textContent=dup;
+  document.getElementById('hm').textContent=miss;
+  document.getElementById('pfill').style.width=((have/TOTAL)*100).toFixed(2)+'%';
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+
+let toastT;
+function toast(msg) {
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('on');
+  clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),1800);
+}
+
+// ─── PAGE SWITCHING ──────────────────────────────────────────────────────────
+
+let curPage='album';
+function showPage(p) {
+  curPage=p;
+  document.getElementById('pg-album').classList.toggle('on',p==='album');
+  document.getElementById('pg-stats').classList.toggle('on',p==='stats');
+  document.getElementById('nav-album').classList.toggle('on',p==='album');
+  document.getElementById('nav-stats').classList.toggle('on',p==='stats');
+  if(p==='stats') renderStats();
+}
+
+// ─── ALBUM PAGE ──────────────────────────────────────────────────────────────
+
+let curGroup='C';
+
+function renderTabs() {
+  const row=document.getElementById('gtabs');
+  row.innerHTML='';
+  GROUPS.forEach(g=>{
+    const b=document.createElement('button');
+    b.className='gtab'+(g.id===curGroup?' on':'');
+    b.textContent=g.name;
+    b.onclick=()=>{ curGroup=g.id; renderTabs(); renderCards(); b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}); };
+    row.appendChild(b);
+  });
+}
+
+function renderCards() {
+  const g=GROUPS.find(x=>x.id===curGroup);
+  const wrap=document.getElementById('cards');
+  wrap.innerHTML='';
+  g.teams.forEach(team=>{
+    const card=document.createElement('div');
+    card.className='tc';
+    card.appendChild(buildTeamHead(team));
+
+    // mini bar
+    const mini=document.createElement('div');
+    mini.className='tc-mini';
+    const mf=document.createElement('div');
+    mf.className='tc-mini-fill';
+    const owned=team.stickers.filter(s=>get(s.id)>=1).length;
+    mf.style.width=((owned/team.stickers.length)*100)+'%';
+    mini.appendChild(mf);
+    card.appendChild(mini);
+
+    card.appendChild(buildStickerGrid(team, card));
+    wrap.appendChild(card);
+  });
+}
+
+function buildTeamHead(team) {
+  const owned=team.stickers.filter(s=>get(s.id)>=1).length;
+  const dup=team.stickers.reduce((a,s)=>{const c=get(s.id);return a+(c>1?c-1:0);},0);
+  const div=document.createElement('div');
+  div.className='tc-head';
+  div.innerHTML=`
+    <div class="tc-left">
+      <div class="tc-flag">${team.flag}</div>
+      <div>
+        <div class="tc-name">${team.name}</div>
+        <div class="tc-code">${team.code}</div>
+      </div>
+    </div>
+    <div class="tc-right">
+      <div class="tc-cnt">${owned}/${team.stickers.length}</div>
+      <div class="tc-dup">${dup>0?`+${dup} rep.`:''}</div>
+    </div>`;
+  return div;
+}
+
+function buildStickerGrid(team, card) {
+  const grid=document.createElement('div');
+  grid.className='sgrid';
+  team.stickers.forEach(stk=>{
+    const el=document.createElement('div');
+    el.className='stk'+(stk.sp?' sp':'');
+    el.dataset.id=stk.id;
+    paintStk(el, get(stk.id));
+
+    let pressT;
+    el.addEventListener('pointerdown',()=>{
+      pressT=setTimeout(()=>{
+        set(stk.id,0); paintStk(el,0);
+        refreshTeamCard(card,team);
+        updateHeader();
+        if(navigator.vibrate) navigator.vibrate(50);
+        toast(`🗑️ ${stk.id} zerada`);
+        pressT=null;
+      },600);
+    });
+    el.addEventListener('pointerup',()=>{
+      if(pressT){
+        clearTimeout(pressT);
+        const n=get(stk.id)+1;
+        set(stk.id,n); paintStk(el,n);
+        refreshTeamCard(card,team);
+        updateHeader();
+        if(navigator.vibrate) navigator.vibrate(20);
+        toast(n===1?`✅ ${stk.id} — tenho!`:`✨ ${stk.id} — tenho ${n}×`);
+      }
+    });
+    el.addEventListener('pointercancel',()=>clearTimeout(pressT));
+    el.addEventListener('contextmenu',e=>e.preventDefault());
+    grid.appendChild(el);
+  });
+  return grid;
+}
+
+function paintStk(el,n) {
+  el.classList.remove('c1','cd');
+  if(n===1) el.classList.add('c1');
+  else if(n>=2) el.classList.add('cd');
+  const id=el.dataset.id;
+  el.innerHTML=`<div class="stk-ico"></div><div class="stk-id">${id}</div><div class="stk-badge">${n>=2?n:''}</div>`;
+}
+
+function refreshTeamCard(card,team) {
+  const head=card.querySelector('.tc-head');
+  const newHead=buildTeamHead(team);
+  card.replaceChild(newHead,head);
+  const owned=team.stickers.filter(s=>get(s.id)>=1).length;
+  card.querySelector('.tc-mini-fill').style.width=((owned/team.stickers.length)*100)+'%';
+}
+
+// ─── STATS PAGE ──────────────────────────────────────────────────────────────
+
+function renderStats() {
+  const wrap=document.getElementById('stats-content');
+  wrap.innerHTML='';
+
+  const {have,dup,miss}=globalStats();
+  const pct=((have/TOTAL)*100);
+
+  // ── ring ──
+  const circ=2*Math.PI*65; // r=65, circumference≈408.4
+  const offset=circ*(1-pct/100);
+  wrap.innerHTML+=`
+    <div class="ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 160 160">
+        <circle class="ring-bg" cx="80" cy="80" r="65"/>
+        <circle class="ring-fill" cx="80" cy="80" r="65"
+          style="stroke-dasharray:${circ.toFixed(1)};stroke-dashoffset:${offset.toFixed(1)};transform-origin:80px 80px;transform:rotate(-90deg)"
+          id="ring-arc"/>
+        <text class="ring-txt" x="80" y="74">
+          <tspan class="ring-pct" x="80" dy="0">${pct.toFixed(1)}%</tspan>
+        </text>
+        <text class="ring-txt ring-sub" x="80" y="97">${have} de ${TOTAL}</tspan></text>
+      </svg>
+      <div class="ring-label">Progresso do Álbum</div>
+    </div>`;
+
+  // ── cards row ──
+  wrap.innerHTML+=`
+    <div class="srow">
+      <div class="scard"><div class="scard-v" style="color:var(--accent)">${have}</div><div class="scard-l">Tenho</div></div>
+      <div class="scard"><div class="scard-v" style="color:var(--gold)">${dup}</div><div class="scard-l">Repetidas</div></div>
+      <div class="scard"><div class="scard-v" style="color:var(--red)">${miss}</div><div class="scard-l">Faltam</div></div>
+    </div>`;
+
+  // ── progress por grupo ──
+  const gpDiv=document.createElement('div');
+  gpDiv.innerHTML=`<div class="sh">📁 Progresso por Grupo</div>`;
+  const gpList=document.createElement('div'); gpList.className='gp-list';
+  GROUPS.forEach(g=>{
+    const total=g.teams.reduce((a,t)=>a+t.stickers.length,0);
+    const owned=g.teams.reduce((a,t)=>a+t.stickers.filter(s=>get(s.id)>=1).length,0);
+    const p=total>0?(owned/total*100):0;
+    const item=document.createElement('div'); item.className='gp-item';
+    item.innerHTML=`
+      <div class="gp-row">
+        <div class="gp-name">${g.name}</div>
+        <div class="gp-nums"><b>${owned}</b>/${total}</div>
+      </div>
+      <div class="gp-bar"><div class="gp-bar-fill" style="width:${p.toFixed(1)}%"></div></div>`;
+    gpList.appendChild(item);
+  });
+  gpDiv.appendChild(gpList);
+  wrap.appendChild(gpDiv);
+
+  // ── top repetidas ──
+  const repDiv=document.createElement('div');
+  repDiv.innerHTML=`<div class="sh">🔁 Mais Repetidas (para trocar)</div>`;
+  // gather all stickers with count >= 2, sorted desc
+  const reps=[];
+  GROUPS.forEach(g=>g.teams.forEach(t=>t.stickers.forEach(s=>{
+    const c=get(s.id); if(c>=2) reps.push({id:s.id,lb:s.lb,team:t.name,flag:t.flag,count:c});
+  })));
+  reps.sort((a,b)=>b.count-a.count);
+  if(reps.length===0){
+    repDiv.innerHTML+=`<div class="empty"><div class="empty-ico">🎴</div>Ainda não há figurinhas repetidas</div>`;
+  } else {
+    const repList=document.createElement('div'); repList.className='rep-list';
+    reps.slice(0,15).forEach((r,i)=>{
+      const it=document.createElement('div'); it.className='rep-item';
+      it.innerHTML=`
+        <div class="rep-left">
+          <div class="rep-rank">${i+1}</div>
+          <div class="tc-flag" style="font-size:20px">${r.flag}</div>
+          <div>
+            <div class="rep-id">${r.id}</div>
+            <div class="rep-name">${r.team} · ${r.lb}</div>
+          </div>
+        </div>
+        <div class="rep-count">${r.count}×</div>`;
+      repList.appendChild(it);
+    });
+    repDiv.appendChild(repList);
+  }
+  wrap.appendChild(repDiv);
+
+  // ── seleções mais perto de completar (com pelo menos 1 sticker) ──
+  const ncDiv=document.createElement('div');
+  ncDiv.innerHTML=`<div class="sh">🎯 Mais Perto de Completar</div>`;
+  const ncData=ALL_TEAMS.map(t=>{
+    const tot=t.stickers.length;
+    const owned=t.stickers.filter(s=>get(s.id)>=1).length;
+    return {t,tot,owned,falta:tot-owned,pct:owned/tot*100};
+  }).filter(x=>x.owned>0).sort((a,b)=>a.falta-b.falta).slice(0,10);
+
+  if(ncData.length===0){
+    ncDiv.innerHTML+=`<div class="empty"><div class="empty-ico">📋</div>Cole algumas figurinhas primeiro!</div>`;
+  } else {
+    const ncList=document.createElement('div'); ncList.className='nc-list';
+    ncData.forEach(d=>{
+      const it=document.createElement('div'); it.className='nc-item';
+      it.innerHTML=`
+        <div class="nc-left">
+          <div class="nc-flag">${d.t.flag}</div>
+          <div>
+            <div class="nc-name">${d.t.name}</div>
+            <div class="nc-code">${d.t.code}</div>
+          </div>
+        </div>
+        <div class="nc-right">
+          <div class="nc-falta">${d.falta===0?'✅ Completa!':'Faltam '+d.falta}</div>
+          <div class="nc-bar-wrap">
+            <div class="nc-bar"><div class="nc-bar-fill" style="width:${d.pct.toFixed(1)}%"></div></div>
+          </div>
+        </div>`;
+      ncList.appendChild(it);
+    });
+    ncDiv.appendChild(ncList);
+  }
+  wrap.appendChild(ncDiv);
+
+  // ── seleções zeradas ──
+  const zeroTeams=ALL_TEAMS.filter(t=>t.stickers.every(s=>get(s.id)===0));
+  const zdiv=document.createElement('div');
+  zdiv.innerHTML=`<div class="sh">❌ Seleções sem nenhuma figurinha (${zeroTeams.length})</div>`;
+  if(zeroTeams.length===0){
+    zdiv.innerHTML+=`<div class="empty"><div class="empty-ico">🎉</div>Você tem pelo menos uma de cada seleção!</div>`;
+  } else {
+    const zr=document.createElement('div');
+    zr.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px';
+    zeroTeams.forEach(t=>{
+      const ch=document.createElement('div');
+      ch.style.cssText='background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:5px 9px;font-size:12px;display:flex;align-items:center;gap:5px';
+      ch.innerHTML=`${t.flag} <span style="color:var(--muted)">${t.code}</span>`;
+      zr.appendChild(ch);
+    });
+    zdiv.appendChild(zr);
+  }
+  wrap.appendChild(zdiv);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+
+renderTabs();
+renderCards();
+updateHeader();
+setTimeout(()=>{
+  document.querySelector('.gtab.on')?.scrollIntoView({block:'nearest',inline:'center'});
+},60);
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script>
+</body>
+</html>
